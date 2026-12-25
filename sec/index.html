@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uma flor para outra</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="petalas" aria-hidden="true"></div>
+
+  <section id="capa">
+    <button id="abrir" aria-label="Abrir o cartão"><span></span></button>
+    <p>Toque no selo</p>
+  </section>
+
+  <section id="suspense" aria-live="polite" hidden><p id="aviso"></p></section>
+
+  <section id="cartao" hidden>
+    <figure>
+      <div id="moldura"><img id="foto" alt="Foto do cartão"></div>
+      <figcaption id="frase"></figcaption>
+    </figure>
+    <svg id="jardim" viewBox="0 0 400 220" aria-hidden="true"></svg>
+    <button id="som" hidden>Pausar música</button>
+    <button id="mais" class="botao">Tem mais uma coisa</button>
+    <p id="recado" hidden></p>
+  </section>
+
+  <audio id="musica" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>

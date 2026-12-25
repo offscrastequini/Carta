@@ -1,0 +1,165 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  padding: 16px;
+  text-align: center;
+  background: #23302a;
+  color: #efe8dc;
+  font: 1.2rem "EB Garamond", Georgia, serif;
+}
+section { position: relative; z-index: 1; animation: surgir 1s both; }
+
+button { font: inherit; cursor: pointer; }
+#som {
+  padding: 10px 28px;
+  border: 1px solid #efe8dc;
+  background: none;
+  color: inherit;
+}
+button:focus-visible { outline: 2px solid #e8b4b8; outline-offset: 4px; }
+
+/* envelope com selo de cera */
+#capa #abrir {
+  width: min(340px, 88vw);
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: linear-gradient(to bottom right, transparent 49.7%, #e6dccb 50%) left top / 50.2% 58% no-repeat,
+              linear-gradient(to bottom left, transparent 49.7%, #e6dccb 50%) right top / 50.2% 58% no-repeat,
+              #d9cdb8;
+  box-shadow: 0 30px 50px #0007;
+  transition: transform .3s;
+}
+#abrir:hover { transform: translateY(-6px); }
+#abrir span {
+  width: 68px; height: 68px;
+  margin-top: 24px;
+  border-radius: 48% 52% 50% 46%;
+  background: radial-gradient(circle, #8f2435 45%, #a93246 50%, #7a1c2c);
+  box-shadow: 0 4px 8px #0005;
+}
+#capa p { margin-top: 24px; font-style: italic; }
+#capa.saindo { animation: sair .8s forwards; }
+
+figure {
+  width: min(330px, 84vw);
+  margin: 0 auto;
+  padding: 14px 14px 18px;
+  background: #fbf8f2;
+  color: #5a1a28;
+  box-shadow: 0 30px 60px #0008;
+  transform: rotate(-2deg);
+  animation: entrar 1.8s cubic-bezier(.16,1,.3,1) both;
+}
+#moldura { aspect-ratio: 4 / 5; max-height: 52vh; width: 100%; background: #e9dfd3; }
+#foto { width: 100%; height: 100%; object-fit: cover; }
+figcaption {
+  padding-top: 14px;
+  font-style: italic;
+  font-size: 2rem;
+  animation: surgir 2s 1.4s both;
+}
+
+#jardim {
+  display: block;
+  position: relative;
+  width: min(520px, 100%);
+  margin: -70px auto 8px;
+  pointer-events: none;
+}
+.haste {
+  fill: none;
+  stroke: #8fa58a;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: crescer 1.8s ease-out both;
+}
+.petala {
+  stroke: #5a1a2855;
+  transform-box: view-box;
+  animation: abrirFlor 1.4s cubic-bezier(.2,.8,.3,1.2) both;
+}
+.queda {
+  position: fixed;
+  top: -30px;
+  width: 14px; height: 18px;
+  background: #d98c96;
+  border-radius: 80% 10% 70% 40%;
+  animation: cair linear forwards;
+}
+
+@keyframes surgir { from { opacity: 0; transform: translateY(16px); } }
+@keyframes sair { to { opacity: 0; transform: translateY(-40px) scale(.95); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(60vh) rotate(8deg); } }
+@keyframes crescer { from { stroke-dashoffset: 1; } }
+@keyframes abrirFlor { from { opacity: 0; scale: 0; } }
+@keyframes cair { to { transform: translate(90px, 110vh) rotate3d(1, 1, 1, 540deg); } }
+
+
+/* animações extras */
+#capa #abrir { position: relative; perspective: 800px; animation: flutuar 3s ease-in-out infinite; }
+#abrir::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 42%;
+  background: #efe6d6;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .9s;
+}
+#abrir span { position: relative; animation: pulsar 1.4s ease-in-out infinite; }
+.saindo #abrir::before { transform: rotateX(180deg); }
+.saindo #abrir span { opacity: 0; }
+#capa.saindo { animation: sair .6s .9s forwards; }
+figure { animation: entrar 1.8s cubic-bezier(.16,1,.3,1) both, balancar 5s 1.8s ease-in-out infinite; }
+#moldura { overflow: hidden; }
+#foto { animation: zoom 10s ease-in-out infinite alternate; }
+#frase { min-height: 1.6em; animation: none; }
+#frase .palavra { display: inline-block; }
+#frase .palavra span { animation: letra .6s both; }
+.balanco { transform-origin: 200px 220px; transform-box: view-box; animation: vento 4s ease-in-out infinite alternate; }
+.estouro { position: fixed; left: 50%; top: 45%; animation: estourar 2s ease-out forwards; }
+
+@keyframes flutuar { 50% { translate: 0 -12px; } }
+@keyframes pulsar { 50% { scale: 1.15; } }
+@keyframes balancar { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-8px); } }
+@keyframes zoom { to { scale: 1.12; } }
+@keyframes letra { from { opacity: 0; filter: blur(6px); color: #e3b765; } }
+@keyframes vento { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes estourar { to { transform: translate(var(--x), var(--y)) rotate(200deg); opacity: 0; } }
+
+
+/* suspense e surpresas */
+#aviso { font-style: italic; }
+#aviso.texto { font-size: 2rem; animation: revelar 2s both; }
+#aviso.numero { font-size: 8rem; color: #e8b4b8; animation: batida 1s both; }
+.botao {
+  padding: 12px 30px;
+  border: 0;
+  border-radius: 30px;
+  background: #e8b4b8;
+  color: #4a1420;
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+#mais { display: block; margin: 20px auto; }
+#mais[hidden], #final[hidden] { display: none; }
+#recado { max-width: 420px; margin: 20px auto 40px; font-size: 1.8rem; font-style: italic; animation: surgir 1.5s both; }
+
+@keyframes revelar { 0% { opacity: 0; filter: blur(10px); } 25%, 80% { opacity: 1; filter: none; } 100% { opacity: 0; } }
+@keyframes batida { from { opacity: 0; scale: 2; } 30% { opacity: 1; scale: 1; } to { opacity: 0; scale: .8; } }
+.petala { transform-origin: 0 0; }
+
+@media (max-width: 480px) {
+  #frase { font-size: 1.4rem; }
+  #recado { font-size: 1.25rem; }
+  body:has(#cartao:not([hidden])) {
+    align-items: start;
+    padding-block: 28px 48px;
+  }
+}
