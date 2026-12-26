@@ -1,7 +1,6 @@
 const $ = id => document.getElementById(id);
 const musica = $('musica');
 
-// ===== ESCOLHA AQUI (os arquivos ficam na mesma pasta) =====
 const FOTO = 'foto/5f437c979f8bc4f243389b8e010c7200.jpeg';
 const MUSICA = 'som/videoplayback.mp3';
 const FRASE = 'Uma flor para outra';
@@ -13,7 +12,6 @@ $('foto').onerror = () => $('foto').hidden = true;
 musica.src = MUSICA;
 
 $('abrir').addEventListener('click', () => {
-  // A música começa no clique, como o navegador exige
   musica.volume = 0;
   musica.play().then(() => {
     $('som').hidden = false;
@@ -21,7 +19,7 @@ $('abrir').addEventListener('click', () => {
       musica.volume = Math.min(1, musica.volume + 0.05);
       if (musica.volume === 1) clearInterval(subir);
     }, 150);
-  }).catch(() => {}); // sem música escolhida
+  }).catch(() => {}); 
 
   $('capa').classList.add('saindo');
   explodir();
@@ -41,10 +39,9 @@ function criar(tipo, atributos) {
   return el;
 }
 
-// Cada flor: haste que cresce e camadas de pétalas que abrem
 function plantar() {
   const flores = [
-    // x, y, tamanho, cores (de fora para dentro)
+  
     [55, 105, 32, ['#c9697a', '#b04a5e', '#8f2f45']],
     [110, 160, 24, ['#f1d3cf', '#e8b4b8', '#d98c96']],
     [345, 100, 34, ['#e8b4b8', '#d98c96', '#c9697a']],
@@ -84,7 +81,6 @@ function soltarPetala() {
   $('petalas').appendChild(petala);
 }
 
-// A frase aparece letra por letra
 function escrever() {
   $('frase').setAttribute('aria-label', FRASE);
   let i = 0;
@@ -107,7 +103,6 @@ function escrever() {
   }
 }
 
-// Explosão de corações e pétalas a partir do centro
 function explodir() {
   for (let i = 0; i < 36; i++) {
     const item = document.createElement('b');
@@ -133,7 +128,7 @@ async function suspense() {
     const aviso = $('aviso');
     aviso.textContent = texto;
     aviso.className = '';
-    void aviso.offsetWidth; // reinicia a animação
+    void aviso.offsetWidth; 
     aviso.className = texto.length < 3 ? 'numero' : 'texto';
     await esperar(texto.length < 3 ? 1000 : 2000);
   }
